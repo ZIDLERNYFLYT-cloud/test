@@ -1,0 +1,36 @@
+Печать
+PrintDocument pd = new PrintDocument();
+pd.DefaultPageSettings.Landscape = true;
+pd.PrintPage += (s, sv) =>
+{
+    using (Bitmap bitmap = new Bitmap(this.ClientSize.Width, this.ClientSize.Height))
+    {
+        this.DrawToBitmap(bitmap, this.ClientRectangle);
+        sv.Graphics.DrawImage(bitmap, sv.PageBounds);
+    }
+};
+
+pd.Print();
+
+Авторизация
+
+if (Login.Text == "" || Password.Text == "")
+{
+    MessageBox.Show("Поля логин и пароль не должны быть пусты");
+}
+else
+{
+    var user = this.bdBolnicaDataSet1.User;
+    this.userTableAdapter.Fill(user);
+
+    var found = user.Where(u => u.Name == Login.Text && u.Password == Password.Text);
+
+    if (found.Any())
+    {
+        new Menu().Show();
+    }
+    else
+    {
+        MessageBox.Show("Неверный логин или пароль");
+    }
+}
